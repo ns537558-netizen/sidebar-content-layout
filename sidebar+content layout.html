@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sidebar + Content Layout</title>
+    <style>
+        /*-------------MOBILE FIRST-------------*/
+        body{
+            margin:0;
+            font-family:Poppins,sans-serif;
+        }
+        .layout{
+            display:grid;
+            grid-template-areas:
+              "sidebar"
+              "content";
+            grid-template-columns:1fr;
+        }
+        /*Sidebar becomes a top bar on mobile*/
+        .sidebar{
+            grid-area:sidebar;
+            background:#1e3c72;
+            color:white;
+            padding:15px;
+            font-size:18px;
+            display:flex;
+            justify-content:space-around;
+            align-items:center;
+        }
+        .content{
+            grid-area:content;
+            padding:20px;
+        }
+        /*Links inside sidebar*/
+        .side-link{
+            margin:0 10px;
+            cursor:pointer;
+            font-weight:500;
+        }
+        /*-------------DESKTOP BREAKPOINT-------------*/
+         @media(min-width:700px){
+            .layout{
+                grid-template-columns:250px auto;
+                grid-template-areas:"sidebar content";
+            }
+            .sidebar{
+                flex-direction:column;
+                align-items:flex-start;
+                justify-content:flex-start;
+                height:100vh; /*Full height*/
+                position:sticky;  /*Sticky sidebar*/
+                top:0;
+                padding:30px 20px;
+            }
+            .side-link{
+                margin:12px 0;
+            }
+         }   
+         </style>
+</head>
+<body>
+    <div class="layout">
+        <!--Sidebar/Top bar-->
+        <div class="sidebar">
+            <div class="side-link">Dashboard</div>
+            <div class="side-link">Profile</div>
+            <div class="side-link">Settings</div>
+        </div>
+        <!--Main Content-->
+        <div class="content">
+            <h1>Welcome to the Layout</h1>
+            <p>
+                This is the main content area.Resize your screen to see how the sidebar becomes a top navigation bar on mobile,and a sticky vertical sidebar on desktop.
+            </p>
+            <p> 
+              Scroll the page-the sidebar will stay fixed (sticky)on the left side.
+            </p>
+        </div>
+    </div>
+    
+</body>
+</html>
